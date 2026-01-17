@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Strona Główna | Internet_shop{% endblock %}
+
+{% block content %}
+<section class="home-hero">
+    <h1>Witaj w naszym sklepie!</h1>
+    <p class="lead">Znajdź najlepsze oferty i produkty w atrakcyjnych cenach.</p>
+</section>
+
+<section class="home-featured">
+    <h2>Najlepsze Oferty</h2>
+    
+    <div class="product-grid">
+        {% for product in products %}
+            <div class="product-card">
+                <div class="product-card-image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                    {% else %}
+                        <div class="no-image">Brak zdjęcia</div>
+                    {% endif %}
+                </div>
+                <div class="product-card-body">
+                    <h3>{{ product.title }}</h3>
+                    <p class="price">{{ product.price }} PLN</p>
+                    <a href="{{ product.get_absolute_url }}" class="btn-card">Zobacz szczegóły</a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="home-featured-empty">
+                <p>Obecnie nie mamy żadnych produktów. Zajrzyj do nas później!</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-features">
+    <div class="feature-item">
+        <span class="icon">🚚</span>
+        <div class="feature-text">
+            <h4>Szybka dostawa</h4>
+            <p>Wysyłka w 24h.</p>
+        </div>
+    </div>
+    <div class="feature-item">
+        <span class="icon">💰</span>
+        <div class="feature-text">
+            <h4>Świetne ceny</h4>
+            <p>Konkurencyjne oferty.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

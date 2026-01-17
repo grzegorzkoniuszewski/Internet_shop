@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Złóż Zamówienie{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container" style="max-width: 900px;">
+        <h2>Tworzenie Zamówienia</h2>
+        <form method="post" id="order-form" class="form" novalidate>
+            {% csrf_token %}
+
+            <section class="order-main-form" style="margin-bottom: 2rem;">
+                <h3>Dane dostawy</h3>
+                {{ form.as_p }}
+            </section>
+
+            <hr>
+
+            <section class="order-items-section">
+                <h3>Pozycje zamówienia</h3>
+                {{ formset.management_form }}
+
+                <div id="formset-container">
+                    {% for inline_form in formset %}
+                        <div class="form-row" style="background: var(--color-surface); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid var(--color-border); position: relative;">
+                            {{ inline_form.as_p }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div id="empty-form" style="display: none;">
+                    <div class="form-row" style="background: var(--color-bg); padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; border: 1px dashed var(--color-border);">
+                        {{ formset.empty_form.as_p }}
+                    </div>
+                </div>
+
+                <button type="button" id="add-form" class="btn" style="background: #eee; color: #333;">
+                    + Dodaj kolejny produkt
+                </button>
+            </section>
+
+            <div class="total-summary" style="margin: 2rem 0; padding: 1.5rem; background: var(--color-surface); border-radius: var(--radius); border: 2px solid var(--color-primary); text-align: right;">
+                <span style="font-size: 1.2rem; font-weight: 500;">Razem do zapłaty: </span>
+                <strong id="total-amount-display" style="font-size: 1.8rem; color: var(--color-primary);">0.00 PLN</strong>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Potwierdź zamówienie</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'js/formset_handler.js' %}"></script>
+{% endblock %}

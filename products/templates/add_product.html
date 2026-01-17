@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Dodaj Nowy Produkt{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        <h2>Nowy Produkt</h2>
+
+        <form method="post" enctype="multipart/form-data" class="form" novalidate>
+            {% csrf_token %}
+
+            {% for hidden in form.hidden_fields %}
+                {{ hidden }}
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-error">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form.visible_fields %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    <div class="input-wrap">
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small class="help-text">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="form-actions" style="margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary">Zapisz produkt</button>
+                <a href="{% url 'products' %}" class="btn-link" style="margin-left: 1rem;">Anuluj</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

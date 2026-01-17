@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ product.title }} | Internet_shop{% endblock %}
+
+{% block content %}
+<div class="product-detail-container">
+    <div class="product-detail-grid">
+        <div class="product-image-section">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.title }}" class="main-product-img">
+            {% else %}
+                <div class="no-image-placeholder">Brak zdjęcia produktu</div>
+            {% endif %}
+        </div>
+
+        <div class="product-info-section">
+            <nav class="breadcrumb">
+                <a href="{% url 'home' %}">Home</a> /
+                <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>
+            </nav>
+
+            <h1>{{ product.title }}</h1>
+
+            {% if product.author %}
+                <p class="product-author">Autor: <strong>{{ product.author }}</strong></p>
+            {% endif %}
+
+            <div class="product-price-tag">
+                {{ product.price }} PLN
+            </div>
+
+            <div class="product-meta">
+                <span class="badge">{{ product.get_product_type_display }}</span>
+                <span class="date">Dodano: {{ product.created_at|date:"d.m.Y" }}</span>
+            </div>
+
+            <div class="product-description">
+                <h3>Opis produktu</h3>
+                <p>{{ product.description|linebreaks }}</p>
+            </div>
+
+            <div class="product-actions">
+                <a href="{% url 'order_create' %}?product={{ product.id }}" class="btn-buy">Dodaj do zamówienia</a>
+                <a href="{% url 'products' %}" class="btn-back">Powrót do sklepu</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
