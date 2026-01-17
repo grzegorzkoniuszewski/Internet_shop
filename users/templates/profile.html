@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Twój Profil{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-img-container">
+                {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="Avatar {{ user.username }}" class="profile-avatar">
+                {% else %}
+                    <div class="avatar-placeholder">
+                        {{ user.username|first|upper }}
+                    </div>
+                {% endif %}
+            </div>
+            <h2>Witaj, {{ user.username }}!</h2>
+            <p class="user-email">{{ user.email }}</p>
+        </div>
+
+        <hr>
+
+        <div class="profile-body">
+            <h3>Twoje dane:</h3>
+            <ul class="profile-info-list">
+                <li><strong>Miasto:</strong> {{ user.city|default:"Nie podano" }}</li>
+                <li><strong>Adres:</strong> {{ user.address|default:"Nie podano" }}</li>
+                <li><strong>Data dołączenia:</strong> {{ user.date_joined|date:"d F Y" }}</li>
+            </ul>
+        </div>
+
+        <div class="profile-footer">
+            <a href="{% url 'profile_edit' %}" class="btn btn-primary">Edytuj profil</a>
+
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger">Wyloguj się</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

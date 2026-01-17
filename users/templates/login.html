@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Logowanie | Internet_shop{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>Logowanie</h2>
+
+    {% if form.errors %}
+        <div style="color: var(--color-error); margin-bottom: 1.5rem; text-align: center; font-size: 0.9rem;">
+            Niepoprawna nazwa użytkownika lub hasło.
+        </div>
+    {% endif %}
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem;">{{ field.label }}</label>
+                {{ field }}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn-submit">Zaloguj się</button>
+    </form>
+
+    <div class="auth-footer">
+        Nie masz jeszcze konta? <a href="{% url 'register' %}">Zarejestruj się tutaj</a>
+    </div>
+</div>
+{% endblock %}

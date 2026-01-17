@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edytuj swój profil{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        <h2>Edytuj dane profilowe</h2>
+
+        {% if form.non_field_errors %}
+            <div class="field-error global-error">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="form" novalidate>
+            {% csrf_token %}
+
+            {% for field in form.visible_fields %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+                    <div class="input-wrap">
+                        {{ field }}
+                    </div>
+
+                    {% if field.name == 'avatar' and user.avatar %}
+                        <div class="current-avatar-preview">
+                            <small>Aktualne zdjęcie:</small><br>
+                            <img src="{{ user.avatar.url }}" alt="Aktualny avatar" style="max-width: 100px; border-radius: 8px; margin-top: 5px;">
+                        </div>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+                <a href="{% url 'profile' %}" class="btn-link">Anuluj i wróć</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

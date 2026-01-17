@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Rejestracja | Internet_shop{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>Rejestracja</h2>
+
+    <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+        {% for field in form.visible_fields %}
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem;">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    {% for err in field.errors %}
+                        <div style="color: var(--color-error); font-size: 0.8rem; margin-top: 0.3rem;">{{ err }}</div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn-submit">Załóż konto</button>
+    </form>
+
+    <div class="auth-footer">
+        Masz już konto? <a href="{% url 'login' %}">Zaloguj się tutaj</a>
+    </div>
+</div>
+{% endblock %}
