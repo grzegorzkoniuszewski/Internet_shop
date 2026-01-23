@@ -1,6 +1,6 @@
 # Internet_shop 🛒
 
-[English version below / Wersja polska poniżej]
+[Polish version below](#-wersja-polska) | [Wersja polska poniżej](#-wersja-polska)
 
 ---
 
@@ -67,4 +67,4 @@ Nowoczesna platforma e-commerce zbudowana w oparciu o framework **Django**. Jest
 **Grzegorz Koniuszewski**
 * Python/Django Developer (In training) 🐍
 * Consultant at BDC / Konsultant ds. BDC
-* 🌐 [LinkedIn: grzegorzkoniuszewski](https://www.linkedin.com/in/grzegorz-koniuszewski/)
+* 🌐 [LinkedIn: grzegorzkoniuszewski](https://www.linkedin.com/in/grzegorzkoniuszewski/)
